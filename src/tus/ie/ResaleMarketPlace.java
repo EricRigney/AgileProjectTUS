@@ -8,11 +8,15 @@ public class ResaleMarketPlace extends JFrame {
 
 	private String loggedInUser;
 	private TicketManager ticketManager;
+	private ArrayList<ResaleTicket> displayedTickets;
+	private PaymentProcessor paymentProcessor;
 
 	public ResaleMarketPlace(String loggedInUser) {
 
 		this.loggedInUser = loggedInUser;
 		this.ticketManager = new TicketManager();
+		this.displayedTickets = new ArrayList<>();
+		this.paymentProcessor = new PaymentProcessor();
 
 		setTitle("EventPass - Resale Marketplace");
 		setSize(750, 500);
@@ -52,8 +56,10 @@ public class ResaleMarketPlace extends JFrame {
 		JPanel buttonPanel = new JPanel();
 		buttonPanel.setBackground(new Color(245, 247, 250));
 		buttonPanel.add(purchaseButton);
-		buttonPanel.add(purchaseButton);
 		buttonPanel.add(closeButton);
+		
+		purchaseButton.addActionListener(e -> purchaseSelectedTicket(resaleList, listModel));
+		closeButton.addActionListener(e -> dispose());
 
 		mainPanel.add(buttonPanel, BorderLayout.SOUTH);
 
@@ -63,12 +69,15 @@ public class ResaleMarketPlace extends JFrame {
 	private void loadResaleTickets(DefaultListModel<String> listModel) {
 
 		listModel.clear();
+		displayedTickets.clear();
 
 		ArrayList<ResaleTicket> resaleTickets = ticketManager.getResaleTickets();
 
 		for (ResaleTicket ticket : resaleTickets) {
 
 			if (!ticket.getOwnerUsername().equals(loggedInUser)) {
+				
+				displayedTickets.add(ticket);
 
 				String details = "Event:" + ticket.getEventName() + " | Date:" + ticket.getEventDate() + " | Seat:"
 						+ ticket.getSeatID() + " | Price:" + ticket.getOriginalPrice();
@@ -78,7 +87,7 @@ public class ResaleMarketPlace extends JFrame {
 		}
 		
 		if (listModel.isEmpty()) {
-			listModel.addElement("No resale tickets current available");
+			listModel.addElement("No resale tickets currently available");
 		}
 
 	}

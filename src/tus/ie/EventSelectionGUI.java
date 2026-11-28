@@ -205,7 +205,7 @@ public class EventSelectionGUI extends JFrame {
 		resaleButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45));
 		
 		selectionCard.add(Box.createVerticalStrut(10));
-		selection.add(resaleButton);
+		selectionCard.add(resaleButton);
 		
 		resaleButton.addActionListener(e -> {
 			ResaleMarketPlace marketplaceWindow = new ResaleMarketPlace(loggedInUser);
