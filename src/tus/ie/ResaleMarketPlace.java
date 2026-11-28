@@ -57,7 +57,7 @@ public class ResaleMarketPlace extends JFrame {
 		buttonPanel.setBackground(new Color(245, 247, 250));
 		buttonPanel.add(purchaseButton);
 		buttonPanel.add(closeButton);
-		
+
 		purchaseButton.addActionListener(e -> purchaseSelectedTicket(resaleList, listModel));
 		closeButton.addActionListener(e -> dispose());
 
@@ -76,20 +76,68 @@ public class ResaleMarketPlace extends JFrame {
 		for (ResaleTicket ticket : resaleTickets) {
 
 			if (!ticket.getOwnerUsername().equals(loggedInUser)) {
-				
+
 				displayedTickets.add(ticket);
 
 				String details = "Event:" + ticket.getEventName() + " | Date:" + ticket.getEventDate() + " | Seat:"
 						+ ticket.getSeatID() + " | Price:" + ticket.getOriginalPrice();
-				
+
 				listModel.addElement(details);
 			}
 		}
-		
+
 		if (listModel.isEmpty()) {
 			listModel.addElement("No resale tickets currently available");
 		}
 
 	}
 
+	private void purchaseSelectedTicket(JList<String> resaleList, DefaultListModel<String> listModel) {
+
+		int selectedIndex = resaleList.getSelectedIndex();
+
+		if (selectedIndex == -1) {
+			JOptionPane.showMessageDialog(this, "Please select a ticket to purchase.");
+			return;
+		}
+
+		if (selectedIndex >= displayedTickets.size()) {
+			return;
+		}
+
+		ResaleTicket selectedTicket = displayedTickets.get(selectedIndex);
+		double price = selectedTicket.getOriginalPrice();
+
+		int confirm = JOptionPane.showConfirmDialog(this,
+				"Purchase" + selectedTicket.getEventName() + " for " + price + "?", "Confirm Purchase",
+				JOptionPane.YES_NO_OPTION);
+
+		if (confirm != JOptionPane.YES_OPTION) {
+			return;
+		}
+
+		if (paymentProcessor.getBalance() < price) {
+			JOptionPane.showMessageDialog(this, "Insufficent balance to purchase this ticket.");
+			return;
+		}
+
+		boolean purchased = ticketManager.purchaseTicket(selectedTicket.getTicketID(), loggedInUser);
+
+		if (purchased) {
+
+			paymentProcessor.processPayment(price);
+
+			JOptionPane.showMessageDialog(this,
+					"Purchase successful! The ticket has been transferred to your account.");
+
+			loadResaleTickets(listModel);
+
+		} else
+
+		{
+			JOptionPane.showMessageDialog(this, "This ticket is no longer available.");
+
+			loadResaleTickets(listModel);
+		}
+	}
 }
