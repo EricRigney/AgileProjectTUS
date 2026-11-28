@@ -41,6 +41,7 @@ public class ResaleMarketPlace extends JFrame {
 		JList<String> resaleList = new JList<>(listModel);
 		resaleList.setFont(new Font("Arial", Font.PLAIN, 14));
 		resaleList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		loadResaleTickets(listModel);
 
 		JScrollPane scrollPane = new JScrollPane(resaleList);
 		mainPanel.add(scrollPane, BorderLayout.CENTER);

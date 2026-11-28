@@ -194,6 +194,24 @@ public class EventSelectionGUI extends JFrame {
 			ticketsWindow.setVisible(true);
 		});
 		
+		// Resale MarketPlace Button
+		JButton resaleButton = new JButton("Resale Marketplace");
+		resaleButton.setFont(new Font("SanSerif", Font.BOLD, 15));	
+		resaleButton.setBackground(BLUE);
+		resaleButton.setForeground(Color.WHITE);
+		resaleButton.setFocusPainted(false);
+		resaleButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		resaleButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+		resaleButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45));
+		
+		selectionCard.add(Box.createVerticalStrut(10));
+		selection.add(resaleButton);
+		
+		resaleButton.addActionListener(e -> {
+			ResaleMarketPlace marketplaceWindow = new ResaleMarketPlace(loggedInUser);
+			marketplaceWindow.setVisible(true);
+		});
+		
 		// Card Container
 		JPanel cardContainer = new JPanel(new BorderLayout());
 		cardContainer.setBackground(LIGHT);
