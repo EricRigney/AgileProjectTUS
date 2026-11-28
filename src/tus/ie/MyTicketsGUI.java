@@ -1,12 +1,12 @@
 package tus.ie;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.DefaultListModel;
 import javax.swing.JFrame;
@@ -16,7 +16,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
-import javax.swing.border.EmptyBorder;;
 
 public class MyTicketsGUI extends JFrame {
 
@@ -120,7 +119,7 @@ public class MyTicketsGUI extends JFrame {
 				JOptionPane.showMessageDialog(this, "Unable to list the ticket for resale.", "Resale Failed", JOptionPane.ERROR_MESSAGE);
 				
 			}
-		}
+		
 	});
 
 	// Close Button
@@ -138,7 +137,7 @@ public class MyTicketsGUI extends JFrame {
 		
 		mainPanel.add(description, BorderLayout.NORTH);
 		mainPanel.add(scrollPane, BorderLayout.CENTER);
-		mainPanel.add(buttonButton, BorderLayout.SOUTH);
+		mainPanel.add(buttonPanel, BorderLayout.SOUTH);
 		
 		add(mainPanel, BorderLayout.CENTER);
 
