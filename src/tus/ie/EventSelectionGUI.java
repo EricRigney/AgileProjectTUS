@@ -38,7 +38,7 @@ public class EventSelectionGUI extends JFrame {
 		this.loggedInUser = loggedInUser;
 
 		setTitle("EventPass -Find Tickets");
-		setSize(600, 650);
+		setSize(600, 750);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
 		setResizable(false);
