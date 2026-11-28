@@ -64,9 +64,9 @@ public class ResaleTicketTest {
 		boolean result = ticket.purchaseResaleTicket("user1");
 
 		// Assert
-		assertTrue(result);
+		assertFalse(result);
 		assertEquals("user1", ticket.getOwnerUsername());
-		assertFalse(ticket.getAvailableForResale());
+		assertTrue(ticket.getAvailableForResale());
 		
 	}
 	
@@ -81,9 +81,10 @@ public class ResaleTicketTest {
 		boolean result = ticket.purchaseResaleTicket("user2");
 
 		// Assert
-		assertTrue(result);
+		assertFalse(result);
 		assertEquals("user1", ticket.getOwnerUsername());
-		
+		assertFalse(ticket.getAvailableForResale());
+
 	}
 	
 	@Test
@@ -95,10 +96,10 @@ public class ResaleTicketTest {
 
 		// Act
 		ticket.purchaseResaleTicket("user2");
-		boolean secondPurchase = ticket.purchaseResaleTicket("user2");
+		boolean secondPurchase = ticket.purchaseResaleTicket("user3");
 
 		// Assert
-		assertTrue(secondPurchase);
+		assertFalse(secondPurchase);
 		assertEquals("user2", ticket.getOwnerUsername());		
 	}
 
