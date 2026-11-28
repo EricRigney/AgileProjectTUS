@@ -77,22 +77,75 @@ public class MyTicketsGUI extends JFrame {
 		
 		JScrollPane scrollPane = new JScrollPane(ticketList);
 		
-		JButton closeButton = new JButton("Close");
-		closeButton.setFont(new Font("Arial", Font.PLAIN, 13));
-		closeButton.setForeground(BLUE);
+		// List for Resale Button 
+		JButton resaleButton = new JButton("List Selected Ticket for Resale");
+		resaleButton.setFont(new Font("Arial", Font.BOLD, 14));
+		resaleButton.setForeground(BLUE);
 		
-		closeButton.addActionListener(e -> dispose());
+		resaleButton.addActionListener(e -> {
+			
+			int selectedIndex = ticketList.getSelectedIndex();
+			
+			if (selectedIndex == -1) {
+			
+			JOptionPane.showMessageDialog(this, "Please select a ticket first.", "No ticket Selected", JOptionPane.WARNING_MESSAGE);
+			
+			return;
+		}
+			ResaleTicket selectedTicket = userTickets.get(selectedIndex);
+
+			if (selectedTicket.getAvailableForResale()) {
+				
+				JOptionPane.showMessageDialog(this, "This ticket is already listed for resale", "Already Listed", JOptionPane.INFORMATION_MESSAGE);
+				
+				return;
+			}
+			
+			int confirm = JOptionPane.showConfirmDialog(this, "List the ticket for resale at its original price of " + String.format("%.2f", selectedTicket.getOriginalPrice()) + "?", "Confirm Resale", JOptionPane.YES_NO_OPTION);
+			
+			boolean listed = ticketManager.listTicket(selectedTicket.getTicketID(), loggedInUser, selectedTicket.getOriginalPrice());
+			
+			if (listed) {
+				
+				JOptionPane.showMessageDialog(this, "Your ticket has been listed for resale!");
+				
+				dispose();
+				
+				MyTicketsGUI ticketsWindow = new MyTicketsGUI(loggedInUser);
+				
+				ticketsWindow.setVisible(true);
+				
+			} else {
+				
+				JOptionPane.showMessageDialog(this, "Unable to list the ticket for resale.", "Resale Failed", JOptionPane.ERROR_MESSAGE);
+				
+			}
+		}
+	});
+
+	// Close Button
+	JButton closeButton = new JButton("Close");
+	closeButton.setFont(new Font("Arial",Font.BOLD,14));
+	closeButton.setForeground(BLUE);
+
+	closeButton.addActionListener(e-> dispose());
+		
+	JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER,15,5));
+	
+		buttonPanel.setBackground(LIGHT);
+		buttonPanel.add(resaleButton);
+		buttonPanel.add(closeButton);
 		
 		mainPanel.add(description, BorderLayout.NORTH);
 		mainPanel.add(scrollPane, BorderLayout.CENTER);
-		mainPanel.add(closeButton, BorderLayout.SOUTH);
-
+		mainPanel.add(buttonButton, BorderLayout.SOUTH);
+		
 		add(mainPanel, BorderLayout.CENTER);
+
+		
 		
 		if (userTickets.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "You have not purchased any tickets yet", "No tickets Found", JOptionPane.INFORMATION_MESSAGE);
 		}
-
-}
-
+	}
 }
