@@ -22,7 +22,7 @@ public class EventSelectionGUI extends JFrame {
 
 	private JPopupMenu calendarPopup;
 	private JPanel calendarPanel;
-	
+
 	private String loggedInUser;
 
 	private SeatAvailability seatAvailability;
@@ -38,7 +38,7 @@ public class EventSelectionGUI extends JFrame {
 		this.loggedInUser = loggedInUser;
 
 		setTitle("EventPass -Find Tickets");
-		setSize(600, 750);
+		setSize(600, 800);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
 		setResizable(false);
@@ -211,6 +211,42 @@ public class EventSelectionGUI extends JFrame {
 			ResaleMarketPlace marketplaceWindow = new ResaleMarketPlace(loggedInUser);
 			marketplaceWindow.setVisible(true);
 		});
+		
+		// Logout Button
+		JButton logoutButton = new JButton("Logout");
+		logoutButton.setFont(new Font("SanSerif", Font.BOLD, 15));	
+		logoutButton.setBackground(new Color(200,45,55));
+		logoutButton.setForeground(Color.WHITE);
+		logoutButton.setFocusPainted(false);
+		logoutButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		logoutButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+		logoutButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45));
+		
+		selectionCard.add(Box.createVerticalStrut(10));
+		selectionCard.add(logoutButton);
+		
+		// Logout Action
+		logoutButton.addActionListener(e -> {
+			
+			int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Confirm Logot",
+					JOptionPane.YES_NO_OPTION);
+		
+		if (confirm == JOptionPane.YES_OPTION) {
+			
+			// Close other open EventPass Windows
+			for (Window window : Window.getWindows()) {
+				if (window != this) {
+					window.dispose();
+				}
+			}
+			
+			dispose();
+			
+			LoginSystem loginWindow = new LoginSystem();
+					loginWindow.setVisible(true);
+		}
+		});
+		
 		
 		// Card Container
 		JPanel cardContainer = new JPanel(new BorderLayout());
@@ -436,15 +472,15 @@ public class EventSelectionGUI extends JFrame {
 	private void searchEvent() {
 
 		String selectedEvent = (String) eventComboBox.getSelectedItem();
-		
+
 		SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
 		String formattedDate = dateFormat.format(selectedDate.getTime());
-		
-		//ArrayList<String> availableSeats = seatAvailability.getAvailableSeats();
 
-		SeatSelectionGUI seatWindow = new SeatSelectionGUI(
-				selectedEvent, formattedDate, seatAvailability, loggedInUser);
-		
+		// ArrayList<String> availableSeats = seatAvailability.getAvailableSeats();
+
+		SeatSelectionGUI seatWindow = new SeatSelectionGUI(selectedEvent, formattedDate, seatAvailability,
+				loggedInUser);
+
 		seatWindow.setVisible(true);
-	}			
+	}
 }
