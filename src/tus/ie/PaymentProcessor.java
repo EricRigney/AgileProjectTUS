@@ -25,7 +25,7 @@ public class PaymentProcessor {
 		return total;
 	}
 
-	private double calculateTicketPrice(String seat, boolean vip) {
+	public double calculateTicketPrice(String seat, boolean vip) {
 
 		if (seat == null || seat.trim().isEmpty()) {
 			throw new IllegalArgumentException("Invalid seat");
