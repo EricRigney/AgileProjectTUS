@@ -7,9 +7,14 @@ public class TicketManager {
 
 	private ArrayList<ResaleTicket> tickets;
 
-	private final String FILE_NAME = "tickets.txt";
-
+	private String fileName;
+	
 	public TicketManager() {
+		this("tickets.txt");
+	}
+
+	public TicketManager(String fileName) {
+		this.fileName = fileName;
 		tickets = new ArrayList<>();
 		loadTickets();
 	}
@@ -90,7 +95,7 @@ public class TicketManager {
 	// Save tickets to file
 	private void saveTickets() {
 
-		try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME))) {
+		try (PrintWriter writer = new PrintWriter(new FileWriter(fileName))) {
 
 			for (ResaleTicket ticket : tickets) {
 
@@ -107,7 +112,7 @@ public class TicketManager {
 	// Load tickets from file
 	private void loadTickets() {
 
-		File file = new File(FILE_NAME);
+		File file = new File(fileName);
 
 		if (!file.exists()) {
 			return;
