@@ -54,10 +54,9 @@ public class SeatSelectionGUI extends JFrame {
 
 		setTitle("EventPass - Seat Selection");
 		setSize(850, 650);
-
+		setExtendedState(JFrame.MAXIMIZED_BOTH);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLocationRelativeTo(null);
-		setResizable(false);
 
 		setLayout(new BorderLayout());
 

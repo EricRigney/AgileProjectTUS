@@ -39,9 +39,9 @@ public class EventSelectionGUI extends JFrame {
 
 		setTitle("EventPass -Find Tickets");
 		setSize(600, 800);
+		setExtendedState(JFrame.MAXIMIZED_BOTH);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
-		setResizable(false);
 
 		// Default Date
 		selectedDate = Calendar.getInstance();
@@ -191,6 +191,7 @@ public class EventSelectionGUI extends JFrame {
 		
 		myTicketsButton.addActionListener(e -> {
 			MyTicketsGUI ticketsWindow = new MyTicketsGUI(loggedInUser);
+			ticketsWindow.setExtendedState(JFrame.MAXIMIZED_BOTH);
 			ticketsWindow.setVisible(true);
 		});
 		
@@ -209,6 +210,7 @@ public class EventSelectionGUI extends JFrame {
 		
 		resaleButton.addActionListener(e -> {
 			ResaleMarketPlace marketplaceWindow = new ResaleMarketPlace(loggedInUser);
+			marketplaceWindow.setExtendedState(JFrame.MAXIMIZED_BOTH);
 			marketplaceWindow.setVisible(true);
 		});
 		
@@ -243,6 +245,7 @@ public class EventSelectionGUI extends JFrame {
 			dispose();
 			
 			LoginSystem loginWindow = new LoginSystem();
+			loginWindow.setExtendedState(JFrame.MAXIMIZED_BOTH);
 					loginWindow.setVisible(true);
 		}
 		});
@@ -480,7 +483,7 @@ public class EventSelectionGUI extends JFrame {
 
 		SeatSelectionGUI seatWindow = new SeatSelectionGUI(selectedEvent, formattedDate, seatAvailability,
 				loggedInUser);
-
+		
 		seatWindow.setVisible(true);
 	}
 }

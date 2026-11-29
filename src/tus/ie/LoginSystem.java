@@ -171,7 +171,6 @@ public class LoginSystem extends JFrame {
 		passwordField.addActionListener(e -> login());
 		forgotButton.addActionListener(e -> forgotpassword());
 		createAccountButton.addActionListener(e -> { CreateAccountGUI registerWindow = new CreateAccountGUI(authenticator);
-		
 		registerWindow.setVisible(true);
 		
 	});
