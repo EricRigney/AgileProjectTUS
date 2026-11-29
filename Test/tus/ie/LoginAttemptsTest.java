@@ -63,4 +63,4 @@ class LoginAttemptsTest {
         assertTrue(loginAttempts.isLockedOut());
     }
 }
-}
+
